@@ -40,9 +40,11 @@ public class UserRepositoryImpl extends GenericRepositoryImpl<Long, User> implem
         query.setParameter(3, user.getMiddleName());
         query.setParameter(4, user.getEmail());
         query.setParameter(5, user.getPassword());
-        query.setParameter(6, user.getRole());
+        query.setParameter(6, user.getRole().name());
         query.setParameter(7, user.getDeleted());
         query.executeUpdate();
+
+    
 
     }
 
