@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: maven:3.9-eclipse-temurin-8
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        shell: bash
+        run: |
+          mvn -B -q -DskipTests package
