@@ -34,7 +34,7 @@ public class UserRepositoryImpl extends GenericRepositoryImpl<Long, User> implem
     public void addUser(User user) {
         String sql = "INSERT INTO user(id, surname, name, middle_name, email, password, role, is_deleted) "
                 + "VALUES (null, ?1, ?2, ?3, ?4, ?5, ?6, ?7)";
-        log.info(sql);
+        log.info(sql.replaceAll("[\r\n\\p{Cntrl}\\p{Zl}\\p{Zp}\u0085]", "_"));
         Query query = entityManager.createNativeQuery(sql);
         query.setParameter(1, user.getSurname());
         query.setParameter(2, user.getName());
