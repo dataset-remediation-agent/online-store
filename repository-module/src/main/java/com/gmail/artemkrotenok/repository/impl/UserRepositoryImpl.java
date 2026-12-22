@@ -32,13 +32,17 @@ public class UserRepositoryImpl extends GenericRepositoryImpl<Long, User> implem
 
     @Override
     public void addUser(User user) {
-        String sql = "INSERT INTO user(id, surname, name, middle_name, email, password, role, is_deleted) VALUES (null," + "?" + "," + "?" + "," + "?" +  ",'" + user.getEmail()+ "'" + ",'" + user.getPassword() + "','" + user.getRole() + "'," + user.getDeleted() + ");";
+        String sql = "INSERT INTO user(id, surname, name, middle_name, email, password, role, is_deleted) "
+                + "VALUES (null, ?, ?, ?, ?, ?, ?, ?)";
         log.info(sql);
         Query query = entityManager.createNativeQuery(sql);
         query.setParameter(1, user.getSurname());
         query.setParameter(2, user.getName());
         query.setParameter(3, user.getMiddleName());
-        //query.setParameter(4, user.getEmail());
+        query.setParameter(4, user.getEmail());
+        query.setParameter(5, user.getPassword());
+        query.setParameter(6, String.valueOf(user.getRole()));
+        query.setParameter(7, user.getDeleted());
         query.executeUpdate();
     }
 
